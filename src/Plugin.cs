@@ -11,7 +11,7 @@ namespace DeliberateInteract
     public sealed class Plugin : BaseUnityPlugin
     {
         private const string Id = "com.swiftfingers.deliberateinteract";
-        private const string Version = "1.2.2";
+        private const string Version = "1.2.3";
 
         private const float MountHoldSeconds = 0.2f;
         private static PendingMount pendingMount;
@@ -177,34 +177,6 @@ namespace DeliberateInteract
             {
                 if (__instance.m_guardianPower == null)
                     ShowHoldHotbar(ref __result);
-            }
-        }
-
-        [HarmonyPatch(typeof(ItemStand), "SetVisualItem")]
-        private static class ItemStandVisualEffects
-        {
-            private static void Prefix(ItemStand __instance, ZNetView ___m_nview, int itemHash, out EffectList __state)
-            {
-                __state = null;
-                if (itemHash == 0 || !___m_nview || ___m_nview.IsOwner())
-                    return;
-
-                // The owner's networked effects already reach other peers.
-                // Keep local-only effects supplied by custom stands.
-                var effects = __instance.m_effects;
-                var localEffects = Array.FindAll(effects.m_effectPrefabs,
-                    effect => effect.m_prefab && !effect.m_prefab.GetComponentInChildren<ZNetView>(true));
-                if (localEffects.Length == effects.m_effectPrefabs.Length)
-                    return;
-
-                __state = effects;
-                __instance.m_effects = new EffectList { m_effectPrefabs = localEffects };
-            }
-
-            private static void Finalizer(ItemStand __instance, EffectList __state)
-            {
-                if (__state != null)
-                    __instance.m_effects = __state;
             }
         }
 
