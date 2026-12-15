@@ -1,4 +1,4 @@
-# Steady Signs 1.2.1
+# Steady Signs 1.2.2
 
 A client-side Valheim mod by Swiftfingers that prevents accidental edits and equipment removal.
 
